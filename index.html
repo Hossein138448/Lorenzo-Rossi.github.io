@@ -1,31 +1,48 @@
 <!doctype html>
 <html lang="fa" dir="rtl">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
-<meta name="theme-color" content="#0b1018"><meta name="description" content="IRAN GAME — مجموعه بازی‌های آفلاین با الهام از هنر و اسطوره‌های ایران">
-<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="assets/icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="assets/icon.svg">
-<link rel="stylesheet" href="style.css"><title>IRAN GAME | دنیای بازی‌های ایرانی</title>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#080d18">
+<title>افسانه‌نگار | استودیوی ساخت ناول</title><link rel="icon" href="assets/logo.svg"><link rel="stylesheet" href="style.css">
 </head>
 <body>
-<div class="ambient"></div>
-<header class="topbar"><a class="brand" href="#home" aria-label="صفحه اصلی"><img src="assets/icon.svg" alt=""><span><b>IRAN</b><strong>GAME</strong></span></a><div class="top-actions"><span class="offline-pill"><i></i> آفلاین</span><button id="soundToggle" class="icon-btn" aria-label="روشن و خاموش کردن موسیقی">♫</button></div></header>
-<main id="home" class="shell">
-<section class="hero">
- <div class="hero-copy"><div class="eyebrow"><span></span> تالار بازی‌های پارسی</div><h1>افسانه‌ای برای<br><em>بازی کردن</em></h1><p>به دنیای بازی‌های کوچک و هیجان‌انگیز خوش آمدی؛ هر زمان، حتی بدون اینترنت.</p><div class="hero-buttons"><a class="primary-btn" href="#games">انتخاب بازی <b>←</b></a><span class="hero-note">۳ بازی · بدون اینترنت</span></div></div>
- <div class="hero-art"><div class="sun-ring"></div><img src="assets/pdf-04.jpg" alt="تصویر هنری برگرفته از PDF شخصیت‌ها"><div class="art-caption">میراث اسطوره‌ها <small>بازی کن · رکورد بزن</small></div></div>
- <div class="hero-ornament">𐎠</div>
+<div class="app-shell">
+<aside class="sidebar">
+  <div class="brand"><img src="assets/logo.svg" alt="نشان افسانه‌نگار"><div><b>افسانه‌نگار</b><small>بافنده‌ی جهان‌ها، نویسنده‌ی افسانه‌ها</small></div></div>
+  <div class="side-label">کارگاه نویسندگی</div>
+  <nav id="nav">
+   <button class="nav-item active" data-view="dashboard">◈ <span>داشبورد</span></button>
+   <button class="nav-item" data-view="projects">⌂ <span>خانه‌ی ناول‌ها</span></button>
+   <button class="nav-item" data-view="world">✥ <span>جهان‌سازی</span></button>
+   <button class="nav-item" data-view="characters">♙ <span>شخصیت‌ها</span></button>
+   <button class="nav-item" data-view="chapters">▤ <span>فصل‌ها و دست‌نوشته</span></button>
+   <button class="nav-item" data-view="timeline">⌁ <span>خط زمانی</span></button>
+   <button class="nav-item" data-view="plots">◉ <span>خرده‌پیرنگ‌ها</span></button>
+   <button class="nav-item" data-view="scenes">▧ <span>کارت‌های صحنه</span></button>
+   <button class="nav-item" data-view="lore">▣ <span>دانشنامه و یادداشت‌ها</span></button>
+   <button class="nav-item" data-view="gallery">▧ <span>گالری و تصویرسازی</span></button>
+   <button class="nav-item" data-view="research">⌕ <span>پژوهش و منابع</span></button>
+   <button class="nav-item" data-view="dialogue">❞ <span>گنجینه‌ی دیالوگ</span></button>
+   <button class="nav-item" data-view="library">▤ <span>کتابخانه و انتشار</span></button>
+  </nav>
+  <div class="sidebar-bottom"><div class="avatar">ن</div><div><b id="profileName">نویسنده</b><small>پروفایل نویسنده</small></div><button class="icon-btn" data-view="settings">⚙</button></div>
+</aside>
+<main class="main-area">
+<header class="topbar"><div class="project-select"><small>پروژه‌ی فعال</small><strong id="activeProject">افسانه‌ی سپیده‌دم　⌄</strong></div><div class="top-tabs"><span>دست‌نوشته</span><span>طرح کلی</span><span>یادداشت‌ها</span><span>ایده‌ها</span><span>کتاب مقدس داستان</span></div><div class="top-actions"><label class="search">⌕ <input id="globalSearch" placeholder="در جهان داستان جست‌وجو کن..."></label><button class="icon-btn" title="ذخیره">✎</button><button class="icon-btn" title="اعلان‌ها">♧</button><button class="moon">☾</button></div></header>
+<section class="workspace">
+ <div class="chapter-rail"><div class="rail-head"><b>فصل‌ها</b><button class="gold-plus" id="addChapter">＋</button></div><div class="act-label">بخش اول · زمزمه‌ی سایه‌ها</div><div id="chapterList" class="chapter-list"></div><button class="outline-btn" id="newChapter">＋ فصل تازه</button></div>
+ <section class="editor-panel" id="editorPanel"><div class="editor-toolbar"><button>H1</button><button>H2</button><button>H3</button><i></i><button><b>B</b></button><button><i>I</i></button><button><u>U</u></button><button>☷</button><button>❝</button><span class="toolbar-spacer"></span><select id="fontSelect"><option>وزیری</option><option>نازنین</option><option>ساده</option></select><button class="icon-btn">⚙</button></div><div class="paper"><div class="paper-kicker" id="chapterNumber">فصل یکم</div><input class="chapter-title" id="chapterTitle" value="دختری بی‌نام" aria-label="عنوان فصل"><div class="ornament">─── ✧ ───</div><textarea id="chapterBody" spellcheck="false" placeholder="داستانت را از اینجا آغاز کن..."></textarea><div class="paper-footer"><span id="wordCount">۰ واژه</span><span id="saveStatus">ذخیره‌ی خودکار فعال است</span></div></div><div class="editor-bottom"><span>♫ کتابخانه‌ی موسیقی</span><button>▶</button><button id="focusBtn">⛶ حالت تمرکز</button><span>◷ ۲۵:۰۰</span><button id="printBtn">⇧ خروجی چاپ / PDF</button><button id="exportEpub">＋ خروجی EPUB</button></div></section>
+ <aside class="right-rail"><section class="panel ai-panel"><div class="panel-title"><b>همراه افسانه‌نگار</b><span>✧</span></div><p>درود نویسنده!<br>امروز چه جهانی می‌خواهیم ببافیم؟</p><div class="ai-grid"><button data-ai="ایده‌هایی برای ادامه‌ی این داستان پیشنهاد بده">✧ ایده‌پردازی</button><button data-ai="این صحنه را با جزئیات بیشتر گسترش بده">↗ گسترش صحنه</button><button data-ai="احساسات شخصیت‌ها را عمیق‌تر کن">♡ تعمیق احساس</button><button data-ai="پیوستگی و منطق این بخش را بررسی کن">✓ بررسی پیوستگی</button><button data-ai="برای این موقعیت دیالوگ پیشنهاد بده">❞ پیشنهاد دیالوگ</button><button data-ai="چند پرسش برای توسعه‌ی داستانم بساز">⌕ پرسش از دستیار</button></div><div id="aiOutput" class="ai-output">دستیار خلاق آماده‌ی همراهی توست.</div></section>
+ <section class="panel insight"><div class="panel-title"><b>بینش صحنه</b><span>⌁</span></div><small>حال‌وهوای احساسی</small><b>رازآلود و خیال‌انگیز</b><div class="wave">⌁﹏⌁﹏⌁﹏⌁</div><div class="insight-row"><span>تنش داستانی</span><b>رو به افزایش</b></div><div class="meter"><i style="width:64%"></i></div><div class="insight-row"><span>ریتم روایت</span><b>متعادل</b></div><div class="bars">▂ ▄ ▆ ▃ ▇ ▅ ▂</div><div class="insight-row"><span>زاویه‌ی دید</span><b>سوم‌شخص محدود</b></div></section>
+ <section class="panel threads"><div class="panel-title"><b>پیرنگ‌های فعال</b><button class="tiny-add" data-view="plots">＋</button></div><div id="miniPlots"></div></section>
+ <section class="panel progress"><div class="panel-title"><b>پیشرفت پروژه</b><span>◌</span></div><div class="progress-ring" id="progressRing"><b id="progressPercent">۰٪</b></div><small id="progressWords">۰ از ۵۰٬۰۰۰ واژه</small><div class="progress-stats"><div><small>فصل‌ها</small><b id="chapterTotal">۱</b></div><div><small>هدف روزانه</small><b>۱٬۰۰۰ واژه</b></div></div></section></aside>
 </section>
-<section class="stats"><div><b id="playedCount">۰</b><span>بازی انجام‌شده</span></div><div><b id="bestScore">۰</b><span>بهترین رکورد</span></div><div><b>۳</b><span>بازی آماده</span></div></section>
-<section id="games" class="games-section"><div class="section-heading"><div><div class="eyebrow">کتابخانه سرگرمی</div><h2>بازی‌ها <span>برای تو</span></h2></div><span class="section-mark">✦</span></div>
-<div class="game-grid">
- <button class="game-card snake-card" data-game="snake"><div class="card-art snake-art"><span class="art-symbol">〰</span><span class="tag">کلاسیک</span></div><div class="card-info"><div><h3>مار کلاسیک</h3><p>رشد کن، امتیاز بگیر و به خودت نخور!</p></div><span class="play-arrow">←</span></div></button>
- <button class="game-card brick-card" data-game="brick"><div class="card-art brick-art"><span class="brick-stack"><i></i><i></i><i></i><i></i><i></i><i></i></span><span class="tag">مهارتی</span></div><div class="card-info"><div><h3>آرکانوید</h3><p>آجرها را بشکن و توپ را در بازی نگه دار.</p></div><span class="play-arrow">←</span></div></button>
- <button class="game-card car-card" data-game="car"><div class="card-art car-art"><span class="road"><i></i><i></i></span><span class="mini-car">▰</span><span class="tag">سرعتی</span></div><div class="card-info"><div><h3>فرار جاده‌ای</h3><p>از موانع جاخالی بده و رکوردت را بشکن.</p></div><span class="play-arrow">←</span></div></button>
-</div></section>
-<section class="gallery"><div class="gallery-text"><div class="eyebrow">الهام از هنر ایرانی</div><h2>ردپای افسانه‌ها<br><span>در دنیای بازی</span></h2><p>تصاویر منتخب از مجموعه شخصیت‌هایی که فرستادی، بخشی از هویت بصری این مجموعه هستند.</p></div><div class="gallery-images"><img src="assets/pdf-01.jpg" alt="طراحی زال"><img src="assets/pdf-05.jpg" alt="طراحی شخصیت زن ایرانی"><img src="assets/pdf-02.jpg" alt="زال در جوانی"></div></section>
-<footer><div class="footer-brand">IRAN <b>GAME</b></div><p>ساخته‌شده برای لحظه‌های سرگرمی · نسخه آفلاین</p><span>✦</span></footer>
-</main>
-<div id="gameModal" class="modal" aria-hidden="true"><div class="game-window"><div class="game-head"><div><span class="eyebrow">میدان بازی</span><h2 id="gameTitle">بازی</h2></div><button id="closeGame" class="close-btn" aria-label="بستن">✕</button></div><div class="game-meta"><span>امتیاز: <b id="score">۰</b></span><span>رکورد: <b id="record">۰</b></span><button id="pauseBtn" class="small-btn">توقف</button></div><div class="canvas-wrap"><canvas id="gameCanvas" width="720" height="480"></canvas><div id="overlay" class="game-overlay"><div class="overlay-emblem">✦</div><h3 id="overlayTitle">آماده‌ای؟</h3><p id="overlayText">برای شروع بازی دکمه را بزن.</p><button id="startBtn" class="primary-btn">شروع بازی <b>←</b></button></div></div><div class="game-controls" id="controls"><button data-dir="left">◀</button><button data-dir="up">▲</button><button data-dir="down">▼</button><button data-dir="right">▶</button></div><p class="game-hint" id="gameHint">با کلیدهای جهت‌نما یا دکمه‌های لمسی بازی کن.</p></div></div>
-<audio id="bgMusic" loop preload="none"><source src="assets/music.mp3" type="audio/mpeg"></audio>
-<script src="app.js"></script>
-</body></html>
+<section class="bottom-grid">
+ <section class="panel character-widget"><div class="panel-title"><b>خزانه‌ی شخصیت‌ها</b><button data-view="characters">›</button></div><div id="featuredCharacter" class="featured-character"><div class="portrait-placeholder">♙</div><div><b>شخصیت تازه بساز</b><small>قهرمان یا ضدقهرمان بعدی‌ات را طراحی کن.</small></div></div><div class="widget-tabs">نمای کلی　 روابط　 جزئیات　 رازها　 یادداشت</div></section>
+ <section class="panel map-widget"><div class="panel-title"><b>اطلس جهان‌سازی</b><button data-view="world">›</button></div><div class="fantasy-map"><div class="map-label north">قله‌های سپید</div><div class="map-label west">دریای مه‌آلود</div><div class="map-label center">سرزمین آذر</div><div class="map-label east">جنگل کهن</div><div class="map-label south">دشت خاموش</div><span class="map-star">✧</span></div><div class="widget-tabs">قلمروها　 گروه‌ها　 تاریخ　 فرهنگ　 جادو　 منابع</div></section>
+ <section class="panel timeline-widget"><div class="panel-title"><b>خط زمانی و پیرنگ‌ها</b><button data-view="timeline">›</button></div><div class="mini-years"><span>سال ۱۰۰۰</span><span>سال ۱۰۰۱</span><span>سال ۱۰۰۲</span></div><div id="miniTimeline"></div></section>
+ <section class="panel themes"><div class="panel-title"><b>حال‌وهوای نوشتن</b><span>✧</span></div><small>فضایی را انتخاب کن که الهام‌بخش توست.</small><div class="theme-options"><button class="theme-choice selected" data-theme="midnight">شب مهتابی</button><button class="theme-choice" data-theme="candle">مطالعه با شمع</button><button class="theme-choice" data-theme="dark">آکادمی تاریک</button><button class="theme-choice" data-theme="ethereal">اثیری</button><button class="theme-choice" data-theme="rose">طلایی رز</button><button class="theme-choice" data-theme="minimal">مینیمال</button></div><button class="outline-btn" data-view="settings">＋ شخصی‌سازی پوسته</button></section>
+</section>
+<div id="viewOverlay" class="view-overlay hidden"><div class="view-card"><div class="view-head"><div><small>کارگاه افسانه‌نگار</small><h2 id="viewTitle">داشبورد</h2></div><button class="close-view" id="closeView">✕</button></div><div id="viewContent"></div></div></div>
+<div id="modal" class="modal hidden"><div class="modal-card"><div class="modal-head"><h3 id="modalTitle">افزودن</h3><button id="modalClose">✕</button></div><form id="modalForm"><div id="modalFields" class="form-grid"></div><div class="modal-actions"><button type="button" class="outline-btn" id="cancelModal">انصراف</button><button class="primary-btn" type="submit">ذخیره در دفتر</button></div></form></div></div>
+<footer class="statusbar"><span>✦ افسانه‌نگار استودیو</span><span>همه‌ی تغییرات در همین مرورگر ذخیره می‌شوند</span><span>نسخه‌ی کارگاهی ۱.۰</span></footer>
+</main></div><script src="app.js"></script></body></html>
